@@ -1,550 +1,91 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="googleceaf0af92bc75997" />
-    <title>Calabria Simulator - Official Website</title>
-    
-    <!-- Google Fonts Gaming Moderni -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="googleceaf0af92bc75997" />
+<meta name="theme-color" content="#10100d">
+<title>Calabria Simulator — Official Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10100d;--paper:#e9e5d9;--acid:#d5ff3f;--tomato:#ff583d;--muted:#a5a394;--line:rgba(233,229,217,.18);--display:'Syne',sans-serif;--body:'Space Grotesk',sans-serif;--mono:'DM Mono',monospace}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:90px}body{background-color:var(--ink);background-image:linear-gradient(115deg,rgba(16,16,13,.72),rgba(16,16,13,.58)),url('sfondo sito.jpg');background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed;color:var(--paper);font-family:var(--body);line-height:1.55;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 75% 8%,rgba(213,255,63,.08),transparent 32%)}a{color:inherit;text-decoration:none}button{font:inherit}.shell{width:min(1240px,calc(100% - 48px));margin:auto}.topnav{height:100px;display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid var(--line);gap:22px;position:relative}.topnav .navlinks{grid-column:1;grid-row:1;justify-self:start}.topnav .nav-right{grid-column:2;grid-row:1;justify-self:end}.brand{display:flex;align-items:center;gap:12px;font:800 14px var(--display);letter-spacing:.08em;text-transform:uppercase}.brand-mark{width:34px;height:34px;border:1px solid var(--acid);display:grid;place-items:center;color:var(--acid);font:500 17px var(--mono);transform:rotate(-8deg)}.navlinks{display:flex;align-items:center;gap:30px;font:11px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:#c5c2b5}.navlinks a:hover{color:var(--acid)}.nav-right{display:flex;align-items:center;gap:16px}.lang-switch{display:flex;gap:8px}.lang-btn{background:transparent;border:1px solid var(--line);padding:6px;cursor:pointer;opacity:.65;transition:.2s;border-radius:4px}.lang-btn img{display:block;width:40px;height:27px;object-fit:cover}.lang-btn.active,.lang-btn:hover{opacity:1;border-color:var(--acid)}.status-pill{display:flex;align-items:center;gap:9px;color:var(--acid);font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase}.status-dot{width:7px;height:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 12px var(--acid);display:inline-block;animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.35}}
+.hero{min-height:24px;display:block;padding:12px 0 18px;position:relative}.hero-empty{display:none}.eyebrow,.section-kicker{font:11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--acid)}.eyebrow:before{content:'✳';margin-right:12px}.hero h1{font:900 clamp(58px,8.5vw,118px)/.86 var(--display);letter-spacing:-.085em;text-transform:uppercase;margin:26px 0}.hero h1 span{color:var(--acid);display:block}.hero-copy{max-width:530px;color:#b9b6a9;font-size:16px}.hero-quote-box{margin-top:27px;border-left:3px solid var(--tomato);padding:8px 0 8px 18px}.hero-quote{font:600 16px/1.45 var(--body);max-width:480px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;gap:18px;padding:15px 19px;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--acid);background:var(--acid);color:var(--ink);transition:.2s}.btn:hover{background:transparent;color:var(--acid);transform:translateY(-3px)}.btn.secondary{background:transparent;color:var(--paper);border-color:var(--line)}.btn.secondary:hover{border-color:var(--acid);color:var(--acid)}.hero-art{display:none}.hero-art:before{content:'';position:absolute;width:min(92%,480px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(213,255,63,.3);box-shadow:0 0 0 30px rgba(213,255,63,.025),0 0 0 70px rgba(213,255,63,.018)}.hero-orbit{width:min(78%,390px);aspect-ratio:1;border:1px solid rgba(213,255,63,.38);border-radius:50%;position:absolute;box-shadow:0 0 0 28px rgba(213,255,63,.035),0 0 0 58px rgba(213,255,63,.02),inset 0 0 55px rgba(213,255,63,.05)}.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border:1px solid rgba(213,255,63,.2);border-radius:50%;inset:14%}.hero-orbit:after{inset:29%;border-color:rgba(255,111,76,.45)}.hero-emblem{position:relative;z-index:1;width:170px;height:170px;border:1px solid var(--acid);border-radius:50%;display:grid;place-items:center;color:var(--acid);font:900 48px var(--display);letter-spacing:-.08em;background:#151510;box-shadow:0 0 45px rgba(213,255,63,.12)}.hero-emblem span{color:var(--tomato);font-size:30px;margin-left:4px}.hero-caption{position:absolute;bottom:7%;right:2%;color:var(--muted);font:10px/1.7 var(--mono);letter-spacing:.16em;text-align:right}.npc-board{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.npc-tile{min-height:320px}.npc-tile h4{margin-top:13px}.npc-tile p{margin-top:auto;padding-top:12px}.ticker{overflow:hidden;background:var(--acid);color:var(--ink);padding:13px 0;font:700 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}.ticker-track{display:flex;justify-content:space-around;gap:40px}.ticker span{display:inline-flex;align-items:center;gap:35px}.ticker b{font-size:18px}
+.section{padding:105px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}.section#world .section-head{justify-content:center;text-align:center;margin-bottom:28px}.section#world .section-head>div{width:100%}.section h2{font:800 clamp(38px,5.5vw,68px)/.95 var(--display);letter-spacing:-.065em;text-transform:uppercase;margin-top:14px}.section-note{max-width:300px;color:var(--muted);font-size:13px}.sound-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:30px;border:1px solid var(--line);background:linear-gradient(120deg,#202019,#151510)}.sound-title{font:800 27px var(--display);text-transform:uppercase}.sound-title span{color:var(--acid)}.audio-title{font:11px var(--mono);color:var(--acid);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}.sound-row audio{width:100%;height:42px;filter:grayscale(1) contrast(1.1)}.credits-card{font-size:12px;color:var(--muted);margin-top:12px}.media-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.video-card{background:#1b1b15;border:1px solid var(--line);padding:13px}.video-card h3{font:700 16px var(--display);text-transform:uppercase;padding:12px 4px 16px}.video-frame{aspect-ratio:16/9;background:#080807;overflow:hidden}.video-frame video{width:100%;height:100%;object-fit:cover;display:block}.intro-logo{display:block;width:min(820px,92vw);height:auto;max-height:none;object-fit:contain;object-position:center;filter:drop-shadow(0 8px 24px #000b);margin:0 auto}.intro-panel{display:block;padding:0;background:transparent;color:var(--paper);border:0;box-shadow:none}.intro-label{display:none}.intro-board{max-width:950px;font-size:clamp(17px,2vw,23px);font-weight:600;line-height:1.6;color:#e9e5d9}.about-card{display:grid;grid-template-columns:170px 1fr;gap:32px;align-items:center;padding:clamp(24px,4vw,48px);border:1px solid var(--line);background:linear-gradient(125deg,rgba(32,32,25,.96),rgba(21,21,16,.94));position:relative;overflow:hidden}.about-card:after{content:"";position:absolute;right:-55px;bottom:-90px;width:230px;height:230px;border:1px solid rgba(213,255,63,.18);border-radius:50%;box-shadow:0 0 0 25px rgba(213,255,63,.025),0 0 0 55px rgba(213,255,63,.02);pointer-events:none}.about-stamp{width:145px;height:145px;display:grid;place-content:center;text-align:center;border:2px solid var(--tomato);border-radius:50%;color:var(--tomato);font:900 20px/.98 var(--display);letter-spacing:-.04em;transform:rotate(-9deg);box-shadow:0 0 30px rgba(255,88,61,.1)}.about-copy{max-width:850px;color:#d0cdbf;font-size:clamp(15px,1.7vw,19px);line-height:1.8;position:relative;z-index:1}.about-copy strong{color:var(--acid);font-weight:800}.about-section .section-head{margin-bottom:26px}
+.instagram-icon{width:24px;height:24px;flex:0 0 24px;display:block}.creature-section{padding:105px 0}.dossier-section{margin-top:60px}.dossier-header{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acid);border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:18px} .dossier-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}.dossier-item{min-height:260px;padding:26px;background:linear-gradient(145deg,#202019,#151510);border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .25s,border-color .25s,background .25s;display:flex;flex-direction:column;align-items:flex-start}.dossier-item:before{content:attr(data-code);position:absolute;right:17px;top:17px;font:9px var(--mono);letter-spacing:.12em;color:#777766}.dossier-item:after{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--acid);opacity:.8}.dossier-item:hover{border-color:var(--acid);transform:translateY(-5px);background:linear-gradient(145deg,#28281d,#191912)}.character-type{font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acid);margin:24px 0 0}.dossier-item h4{font:800 clamp(21px,2vw,27px)/1.05 var(--display);text-transform:uppercase;letter-spacing:-.04em;margin:15px 0 14px;max-width:90%}.dossier-item p{max-width:620px;color:#b9b6a9;font-size:13px;line-height:1.65}.criminal-item:after{background:var(--tomato)}.robot-item:after{background:#8e9ba1}.criminal-item{border-top:2px solid var(--tomato)}.robot-item{border-top:2px solid #8e9ba1}.cta-band{margin:35px 0 90px;padding:45px;background:var(--tomato);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:24px}.cta-band h2{font:900 clamp(30px,5vw,58px)/.9 var(--display);letter-spacing:-.06em;text-transform:uppercase;max-width:600px}.cta-band .btn{background:var(--ink);color:var(--paper);border-color:var(--ink)}.cta-band .btn:hover{background:transparent;color:var(--ink)}footer{border-top:1px solid var(--line);padding:25px 0 38px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}.side-monkey{display:none}
+@media(max-width:1050px){.dossier-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.shell{width:min(100% - 30px,620px)}.navlinks{display:none}.topnav{height:82px;grid-template-columns:1fr auto}.topnav .nav-right{grid-column:2;justify-self:end}.hero{padding:8px 0}.hero-art{display:none}.npc-board{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:clamp(58px,15vw,94px)}.hero-copy{font-size:14px}.section{padding:72px 0}.section-head{display:block}.section-note{margin-top:18px}.sound-row{grid-template-columns:1fr;gap:20px;padding:24px}.intro-logo{width:min(92vw,680px);max-height:none}.media-grid{grid-template-columns:1fr}.about-card{grid-template-columns:1fr;gap:24px}.about-stamp{width:112px;height:112px;font-size:16px}.dossier-grid{grid-template-columns:1fr}.npc-board{grid-template-columns:1fr}.dossier-item{min-height:0;padding:23px}.cta-band{align-items:flex-start;flex-direction:column;padding:30px;margin-bottom:60px}footer{flex-direction:column}.status-pill{font-size:8px}}
+@media(max-width:420px){.topnav{height:76px}.nav-right{gap:8px}.lang-btn img{width:23px;height:16px}.hero-art{min-height:270px}.art-stamp{width:78px;height:78px;font-size:9px}.hero-actions .btn{width:100%;justify-content:space-between}}
 
-    <style>
-        :root {
-            --accent-green: #00ff87;
-            --accent-red: #ff3b30;
-            --accent-gold: #ffcc00;
-            --accent-orange: #ff9500;
-            --surface-dark: rgba(10, 15, 12, 0.78);
-            --surface-border: rgba(255, 255, 255, 0.2);
-            --text-light: #ffffff;
-            --text-dim: #cbd5e1;
-        }
+/* Allineamento centrale dei testi e dei contenuti */
+.section-head{justify-content:center;text-align:center}
+.section-head>div{width:100%}
+.section-note{margin-left:auto;margin-right:auto;text-align:center}
+.intro-board{margin-left:auto;margin-right:auto;text-align:center}
+.about-card{grid-template-columns:1fr;text-align:center;justify-items:center}
+.about-stamp{margin:0 auto}
+.about-copy{max-width:900px;margin:0 auto;text-align:center}
+.dossier-header{text-align:center}
+.dossier-item{align-items:center;text-align:center}
+.dossier-item h4,.dossier-item p{max-width:100%;text-align:center}
+.character-type{margin-left:auto;margin-right:auto}
+.sound-row{text-align:center}
+.sound-row audio{display:block;margin-left:auto;margin-right:auto}
+.audio-title,.credits-card,.video-card h3{text-align:center}
+.cta-band{justify-content:center;text-align:center}
+.cta-band h2{ text-align:center}
+@media(max-width:800px){.about-card{grid-template-columns:1fr}.section-head{text-align:center}.section-note{text-align:center}}
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        /* SFONDO CHIARO E LUMINOSO */
-        body {
-            background-color: #1a2b22;
-            background-image: 
-                linear-gradient(180deg, rgba(6, 9, 7, 0.15) 0%, rgba(6, 9, 7, 0.35) 100%),
-                url('sfondo sito.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            color: var(--text-light);
-            font-family: 'Space Grotesk', sans-serif;
-            line-height: 1.6;
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
-
-        /* IMMAGINI LATERALI DECORATIVE */
-        .side-monkey {
-            position: fixed;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 250px;
-            height: auto;
-            z-index: 2;
-            pointer-events: none;
-            filter: drop-shadow(0 0 25px rgba(0, 0, 0, 0.6));
-            opacity: 0.9;
-        }
-
-        .side-monkey.left { left: 20px; }
-        .side-monkey.right { right: 20px; }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 30px 20px 80px 20px;
-            position: relative;
-            z-index: 10;
-        }
-
-        /* TOP STATUS & LINGUE */
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--surface-dark);
-            border: 1px solid var(--surface-border);
-            padding: 12px 24px;
-            border-radius: 16px;
-            margin-bottom: 40px;
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-        }
-
-        .status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--accent-gold);
-            font-size: 0.82rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            background-color: var(--accent-gold);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--accent-gold);
-            animation: blink 1.5s infinite;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
-
-        /* SELETTORE LINGUA CON FLAG */
-        .lang-switch {
-            display: flex;
-            gap: 10px;
-        }
-
-        .lang-btn {
-            background: transparent;
-            border: 2px solid transparent;
-            border-radius: 10px;
-            cursor: pointer;
-            padding: 2px;
-            transition: all 0.2s ease;
-            opacity: 0.65;
-        }
-
-        .lang-btn:hover {
-            opacity: 0.9;
-            transform: scale(1.05);
-        }
-
-        .lang-btn.active {
-            opacity: 1;
-            border-color: var(--accent-green);
-            box-shadow: 0 0 15px rgba(0, 255, 135, 0.5);
-        }
-
-        .lang-btn img {
-            width: 65px;
-            height: 42px;
-            object-fit: cover;
-            border-radius: 6px;
-            display: block;
-        }
-
-        /* HERO STAGE */
-        .hero-stage {
-            text-align: center;
-            margin-bottom: 45px;
-        }
-
-        .main-logo {
-            width: 580px;
-            max-width: 100%;
-            height: auto;
-            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.9));
-            transition: transform 0.3s ease;
-        }
-
-        .main-logo:hover {
-            transform: scale(1.02);
-        }
-
-        .hero-quote-box {
-            margin-top: 25px;
-            padding: 20px 30px;
-            background: rgba(10, 15, 12, 0.75);
-            border-top: 1px solid rgba(0, 255, 135, 0.4);
-            border-bottom: 1px solid rgba(0, 255, 135, 0.4);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-        }
-
-        .hero-quote {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.3rem;
-            color: var(--accent-green);
-            font-weight: 700;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.8);
-        }
-
-        /* AUDIOPLAYER RETRO */
-        .audio-console {
-            background: var(--surface-dark);
-            border: 1px solid var(--surface-border);
-            border-radius: 20px;
-            padding: 25px;
-            margin-bottom: 40px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 15px;
-            position: relative;
-            overflow: hidden;
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-        }
-
-        .audio-console::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--accent-green), var(--accent-gold), var(--accent-red));
-        }
-
-        .audio-title {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.1rem;
-            text-transform: uppercase;
-            color: var(--text-light);
-            letter-spacing: 1px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-        }
-
-        audio {
-            width: 100%;
-            max-width: 600px;
-            outline: none;
-        }
-
-        .credits-card {
-            background: rgba(255, 204, 0, 0.16);
-            border: 1px solid rgba(255, 204, 0, 0.5);
-            border-radius: 12px;
-            padding: 14px 22px;
-            color: var(--accent-gold);
-            font-size: 1.05rem;
-            font-weight: 700;
-            text-align: center;
-            width: 100%;
-            max-width: 750px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-        }
-
-        /* INTRO BOARD */
-        .intro-board {
-            background: var(--surface-dark);
-            border: 1px solid var(--surface-border);
-            border-radius: 20px;
-            padding: 35px;
-            font-size: 1.15rem;
-            color: #ffffff;
-            line-height: 1.8;
-            margin-bottom: 40px;
-            text-align: center;
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            text-shadow: 0 1px 3px rgba(0,0,0,0.8);
-        }
-
-        /* GRID VIDEO SHOWCASE */
-        .video-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-            margin-bottom: 40px;
-        }
-
-        .video-card {
-            background: var(--surface-dark);
-            border: 1px solid var(--surface-border);
-            border-radius: 18px;
-            padding: 20px;
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            transition: border-color 0.3s ease;
-        }
-
-        .video-card:hover {
-            border-color: var(--accent-green);
-        }
-
-        .video-card h3 {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.15rem;
-            color: var(--accent-gold);
-            margin-bottom: 15px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-        }
-
-        .video-frame {
-            border-radius: 12px;
-            overflow: hidden;
-            background: #000;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-        }
-
-        .video-frame video {
-            width: 100%;
-            display: block;
-        }
-
-        /* DOSSIER SECTION */
-        .dossier-section {
-            background: var(--surface-dark);
-            border: 1px solid var(--surface-border);
-            border-radius: 20px;
-            padding: 30px;
-            margin-bottom: 35px;
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-        }
-
-        .dossier-header {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.4rem;
-            color: var(--text-light);
-            margin-bottom: 20px;
-            border-left: 4px solid var(--accent-green);
-            padding-left: 15px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-        }
-
-        .dossier-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .dossier-item {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 14px;
-            padding: 20px;
-        }
-
-        .dossier-item.criminal-item {
-            border-top: 3px solid var(--accent-orange);
-        }
-
-        .dossier-item.robot-item {
-            border-top: 3px solid var(--accent-red);
-        }
-
-        .dossier-item h4 {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.2rem;
-            color: var(--accent-green);
-            margin-bottom: 10px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-        }
-
-        .dossier-item.criminal-item h4 {
-            color: var(--accent-orange);
-        }
-
-        .dossier-item.robot-item h4 {
-            color: var(--accent-red);
-        }
-
-        .dossier-item p {
-            color: var(--text-dim);
-            font-size: 0.98rem;
-        }
-
-        /* CTA INSTAGRAM */
-        .cta-area {
-            text-align: center;
-            margin-top: 50px;
-        }
-
-        .btn-cta {
-            background: var(--accent-green);
-            color: #000;
-            font-family: 'Syne', sans-serif;
-            font-weight: 800;
-            font-size: 1.1rem;
-            padding: 18px 45px;
-            border-radius: 50px;
-            text-decoration: none;
-            display: inline-block;
-            box-shadow: 0 0 30px rgba(0, 255, 135, 0.5);
-            transition: all 0.3s ease;
-        }
-
-        .btn-cta:hover {
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 0 45px rgba(0, 255, 135, 0.7);
-            background: #20ff96;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 60px;
-            color: #ffffff;
-            font-size: 0.88rem;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 1300px) {
-            .side-monkey { display: none; }
-        }
-
-        @media (max-width: 800px) {
-            .video-grid { grid-template-columns: 1fr; }
-            .top-bar { flex-direction: column; gap: 15px; }
-            .lang-btn img { width: 55px; height: 36px; }
-            .btn-cta { width: 100%; text-align: center; }
-        }
-    </style>
+</style>
 </head>
 <body>
+<div class="shell">
+<header class="topnav">
+ <nav class="navlinks"><a id="nav-world" href="#world">Il mondo</a><a id="nav-media" href="#media">Media</a><a id="nav-creatures" href="#creatures">Creature</a><a id="nav-about" href="#about">Chi siamo</a><a id="nav-community" href="#community">Community</a></nav>
+ <div class="nav-right"><div class="status-pill" id="dev-badge"><span class="status-dot"></span> GIOCO IN FASE DI SVILUPPO</div><div class="lang-switch">
+ <button type="button" class="lang-btn active" onclick="switchLanguage('it')" id="btn-it" title="Italiano"><img src="logo lingua italiana.jpg" alt="IT"></button>
+ <button type="button" class="lang-btn" onclick="switchLanguage('cal')" id="btn-cal" title="Calabrese"><img src="logo lingua calabria.jpg" alt="CAL"></button>
+ <button type="button" class="lang-btn" onclick="switchLanguage('en')" id="btn-en" title="English"><img src="logo lingua inglese.jpg" alt="EN"></button>
+ </div></div>
+</header>
+<main>
+<section class="hero" id="home">
+ 
 
-    <!-- SCIMMIE LATERALI -->
-    <img src="icona 1.jpg" alt="Decorazione Sinistra" class="side-monkey left">
-    <img src="icona 2.jpg" alt="Decorazione Destra" class="side-monkey right">
-
-    <div class="container">
-        
-        <!-- BARRA SUPERIORE -->
-        <div class="top-bar">
-            <div class="status-pill" id="dev-badge">
-                <span class="status-dot"></span>
-                GIOCO IN FASE DI SVILUPPO
-            </div>
-
-            <div class="lang-switch">
-                <button class="lang-btn active" onclick="switchLanguage('it')" id="btn-it" title="Italiano">
-                    <img src="logo lingua italiana.jpg" alt="Italiano">
-                </button>
-                <button class="lang-btn" onclick="switchLanguage('cal')" id="btn-cal" title="Calabrese">
-                    <img src="logo lingua calabria.jpg" alt="Calabrese">
-                </button>
-                <button class="lang-btn" onclick="switchLanguage('en')" id="btn-en" title="English">
-                    <img src="logo lingua inglese.jpg" alt="English">
-                </button>
-            </div>
-        </div>
-
-        <!-- HERO STAGE -->
-        <div class="hero-stage">
-            <img src="logo calabria simulator.jpg" alt="Calabria Simulator" class="main-logo">
-            <div class="hero-quote-box">
-                <p class="hero-quote" id="tagline">"La civiltà è crollata. La natura si è ripresa tutto. E le scimmie hanno scoperto il segreto della N'duja."</p>
-            </div>
-        </div>
-
-        <!-- CONSOLE AUDIO CON CREDITI IN EVIDENZA -->
-        <div class="audio-console">
-            <div class="audio-title" id="audio-title">🎵 Colonna Sonora Ufficiale</div>
-            <audio controls autoplay loop>
-                <source src="musica sito.mp3" type="audio/mpeg">
-            </audio>
-            <div class="credits-card" id="audio-credits">
-                Ispirato alle sonorità del musicista Silvio Tattoli, che ringraziamo per la gentile disponibilità.
-            </div>
-        </div>
-
-        <!-- INTRODUZIONE -->
-        <div class="intro-board" id="intro-text">
-            Benvenuti sul sito ufficiale di Calabria Simulator: l'unico gioco dove il progresso si respira nell'aria (e ha il sapore dell'eternità).<br><br>
-            Dimenticate i soliti open-world patinati. Attualmente in pieno sviluppo, Calabria Simulator vi scaraventa nel cuore pulsante della Calabria, interamente riadattato in un folle e spietato stile scimmiesco.
-        </div>
-
-        <!-- ANTEPRIME VIDEO -->
-        <div class="video-grid">
-            <div class="video-card">
-                <h3 id="vtitle-1">🎬 Trailer di Presentazione</h3>
-                <div class="video-frame">
-                    <video controls playsinline poster="logo calabria simulator.jpg">
-                        <source src="presentazione.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </div>
-
-            <div class="video-card">
-                <h3 id="vtitle-2">🎙️ Intervista</h3>
-                <div class="video-frame">
-                    <video controls playsinline poster="logo calabria simulator.jpg">
-                        <source src="anteprima 1.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </div>
-        </div>
-
-        <!-- DOSSIER CREATURE -->
-        <div class="dossier-section">
-            <div class="dossier-header" id="sect1-title">🐺 Le Creature dell'Altopiano</div>
-            <div class="dossier-grid">
-                <div class="dossier-item">
-                    <h4 id="npc1-name">Il Silanum</h4>
-                    <p id="npc1-desc">Questa creatura pelosa proveniente dall'altopiano della Sila ti prende a suon di mazzate se osi avvicinarti. Se provi a sparargli, si trasforma in una 'nduja, ma proprio mentre compie la metamorfosi ti lancia contro una devastante iettatoria!</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- DOSSIER SCIMMIE CRIMINALI -->
-        <div class="dossier-section">
-            <div class="dossier-header" id="sect3-title" style="border-left-color: var(--accent-orange);">🍌 Scimmie Criminali</div>
-            <div class="dossier-grid">
-                <div class="dossier-item criminal-item">
-                    <h4 id="npc4-name">Il Calabriat</h4>
-                    <p id="npc4-desc">Un temibile gorilla maranza dotato di una marcata voce da zingaro. Non appena ti adocchia non ci penserà due volte a prenderti a suon di mazzate! Se provi a sparargli, durante la sua metamorfosi ti scaglierà contro una potentissima iettatoria!</p>
-                </div>
-                <div class="dossier-item criminal-item">
-                    <h4 id="npc5-name">Il Piccàttivo</h4>
-                    <p id="npc5-desc">Un temibile peperoncino vivo che fluttua sospeso nel vuoto. Non appena ti adocchia ti darà immediatamente fuoco con la sua calura infernale! Tuttavia, se hai la prontezza di sparargli al volo, si trasformerà all'istante in una prelibata 'nduja.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- DOSSIER ROBOT -->
-        <div class="dossier-section">
-            <div class="dossier-header" id="sect2-title" style="border-left-color: var(--accent-red);">🤖 Robot Guastati e Fannulloni</div>
-            <div class="dossier-grid">
-                <div class="dossier-item robot-item">
-                    <h4 id="npc2-name">Il Robot Tarantulò</h4>
-                    <p id="npc2-desc">Un'intelligenza artificiale fissa ed onnipresente. Puoi trovarlo installato in un qualsiasi bar della Calabria. Non fa nulla, non serve caffè, ma vi fissa e vi giudica di continuo per ogni singola azione o scelta di vita che fate all'interno del gioco.</p>
-                </div>
-                <div class="dossier-item robot-item">
-                    <h4 id="npc3-name">Il Robot Praticantulò</h4>
-                    <p id="npc3-desc">Una letale anomalia fluttuante. Questo robot volante vi inseguirà implacabilmente per tutta la mappa ripetendo in loop il suo folle glitch di programmazione vocale: <em>"Quelle scimmie che mi piacciono a me, mi piacciono bionde, capelli magri sex bellissime"</em>. Evitalo a tutti i costi!</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- LINK INSTAGRAM -->
-        <div class="cta-area">
-            <a href="https://www.instagram.com/calabria_simulator_?igsh=MTV6bG1uNjFwejUzbQ==" target="_blank" class="btn-cta" id="btn-insta">SEGUI LO SVILUPPO SU INSTAGRAM</a>
-        </div>
-
-        <footer>
-            <p id="footer-text">&copy; 2026 Calabria Simulator Dev Team. Stato del progetto: In Sviluppo.</p>
-        </footer>
-
-    </div>
-
+</section>
+</main>
+</div>
+<div class="shell">
+<section class="section" id="world"><div class="section-head"><div><div class="section-kicker" id="world-kicker">Introduzione</div><img class="intro-logo" src="logo calabria simulator.jpg" alt="Calabria Simulator"></div></div><div class="intro-panel"><div class="intro-label" id="intro-label">Calabria Simulator<br>Panoramica del progetto</div><div class="intro-board" id="intro-text">Benvenuti sul sito ufficiale di Calabria Simulator: l'unico gioco dove il progresso si respira nell'aria (e ha il sapore dell'eternità).<br><br>Dimenticate i soliti open-world patinati. Attualmente in pieno sviluppo, Calabria Simulator vi scaraventa nel cuore pulsante della Calabria, interamente riadattato in un folle e spietato stile scimmiesco.</div></div></section>
+<section class="section about-section" id="about"><div class="section-head"><div><div class="section-kicker" id="about-kicker">Dietro le scimmie</div><h2 id="about-title">Chi siamo?</h2></div></div><div class="about-card"><div class="about-stamp">DEV<br>ABUSIVI<br>™</div><div class="about-copy" id="about-text">Siamo un gruppo di ragazzi 100% calabresi, con la terza media e una fiducia in noi stessi che manco un premio Nobel dopo tre caffè. Il nostro quartier generale è un magazzino senza finestre: tetto in eternit, arredamento vintage e un ricambio d’aria affidato alla speranza. È così d’epoca che, appena qualcuno pronuncia “mesotelioma”, il tetto finge di non essere in casa. Noi comunque non lo tocchiamo: lui resta dov’è e noi sviluppiamo a debita distanza, con più prudenza che competenze.<br><br>La corrente? Diciamo che il Comune ci manda le bollette in forma di rebus. Da questo capolavoro di edilizia creativa stiamo sviluppando il progetto del secolo: <strong>Calabria Simulator</strong>. Budget: una banana e 37 centesimi trovati nel divano. Attrezzatura: un PC che parte solo dopo aver ricevuto parole di incoraggiamento. Competenze: terza media, dottorato immaginario in scimm tecnologia e tutorial guardati a velocità 2x. Ambizione: conquistare il mondo, o almeno aprire il menu senza dover chiedere scusa al computer. 🐒🛠️</div></div></section>
+<section class="section" id="media"><div class="section-head"><div><div class="section-kicker" id="media-kicker">Audio e video</div><h2 id="media-title">Anteprime</h2></div></div>
+<div class="sound-row"><div><div class="section-kicker" id="sound-kicker">Colonna sonora originale</div><div class="sound-title" id="sound-title">Il suono<br><span>del caos.</span></div></div><div><div class="audio-title" id="audio-title">🎵 Colonna Sonora Ufficiale</div><audio controls loop preload="metadata" controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false" draggable="false"><source src="musica sito.mp3" type="audio/mpeg"></audio><div class="credits-card" id="audio-credits">Ispirato alle sonorità del musicista Silvio Tattoli, che ringraziamo per la gentile disponibilità.</div></div></div>
+<div class="media-grid" style="margin-top:18px"><article class="video-card"><h3 id="vtitle-1">🎬 Trailer di Presentazione</h3><div class="video-frame"><video controls playsinline preload="metadata" controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false" draggable="false" poster="logo calabria simulator.jpg"><source src="presentazione.mp4" type="video/mp4"></video></div></article><article class="video-card"><h3 id="vtitle-2">🎙️ Intervista</h3><div class="video-frame"><video controls playsinline preload="metadata" controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false" draggable="false" poster="logo calabria simulator.jpg"><source src="anteprima 1.mp4" type="video/mp4"></video></div></article></div></section>
+<section class="creature-section" id="creatures"><div class="section-head"><div><div class="section-kicker" id="creatures-kicker">Personaggi</div><h2 id="creatures-title">Personaggi</h2></div></div>
+<div class="dossier-header" id="sect1-title">🐺 Le Creature dell'Altopiano</div><div class="dossier-grid npc-board">
+ <article class="dossier-item npc-tile" data-code="SCHEDA / 01"><div class="character-type" id="type-1">CREATURA</div><h4 id="npc1-name">Il Silanum</h4><p id="npc1-desc">Questa creatura pelosa proveniente dall'altopiano della Sila ti prende a suon di mazzate se osi avvicinarti. Se provi a sparargli, si trasforma in una 'nduja, ma proprio mentre compie la metamorfosi ti lancia contro una devastante iettatoria!</p></article>
+ <article class="dossier-item robot-item npc-tile" data-code="SCHEDA / 02"><div class="character-type" >🤖 Robot Guastati e Fannulloni</div><h4 id="npc2-name">Il Robot Tarantulò</h4><p id="npc2-desc">Un'intelligenza artificiale fissa ed onnipresente. Puoi trovarlo installato in un qualsiasi bar della Calabria. Non fa nulla, non serve caffè, ma vi fissa e vi giudica di continuo per ogni singola azione o scelta di vita che fate all'interno del gioco.</p></article>
+ <article class="dossier-item robot-item npc-tile" data-code="SCHEDA / 03"><div class="character-type" >🤖 Robot Guastati e Fannulloni</div><h4 id="npc3-name">Il Robot Praticantulò</h4><p id="npc3-desc">Una letale anomalia fluttuante. Questo robot volante vi inseguirà implacabilmente per tutta la mappa ripetendo in loop il suo folle glitch di programmazione vocale: <em>"Quelle scimmie che mi piacciono a me, mi piacciono bionde, capelli magri sex bellissime"</em>. Evitalo a tutti i costi!</p></article>
+ <article class="dossier-item criminal-item npc-tile" data-code="SCHEDA / 04"><div class="character-type" >🍌 Scimmie Criminali</div><h4 id="npc4-name">Il Calabriat</h4><p id="npc4-desc">Un temibile gorilla maranza dotato di una marcata voce da zingaro. Non appena ti adocchia non ci penserà due volte a prenderti a suon di mazzate! Se provi a sparargli, durante la sua metamorfosi ti scaglierà contro una potentissima iettatoria!</p></article>
+ <article class="dossier-item criminal-item npc-tile" data-code="SCHEDA / 05"><div class="character-type" >🍌 Scimmie Criminali</div><h4 id="npc5-name">Il Piccàttivo</h4><p id="npc5-desc">Un temibile peperoncino vivo che fluttua sospeso nel vuoto. Non appena ti adocchia ti darà immediatamente fuoco con la sua calura infernale! Tuttavia, se hai la prontezza di sparargli al volo, si trasformerà all'istante in una prelibata 'nduja.</p></article>
+</div>
+</section>
+<section class="cta-band" id="community"><h2 id="community-title">La giungla<br>è appena iniziata.</h2><a href="https://www.instagram.com/calabria_simulator_?igsh=MTV6bG1uNjFwejUzbQ==" target="_blank" rel="noopener" class="btn" id="btn-insta"><svg class="instagram-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="1.3" fill="currentColor"/></svg><span id="insta-label">SEGUI LO SVILUPPO SU INSTAGRAM</span> <span>↗</span></a></section>
+<footer><p id="footer-text">&copy; 2026 Calabria Simulator Dev Team. Stato del progetto: In Sviluppo.</p><span id="footer-tagline">Progetto videoludico indipendente / Italia</span></footer>
+</div>
+<script>
+document.addEventListener('contextmenu',e=>{if(e.target.closest('audio,video'))e.preventDefault()});document.addEventListener('dragstart',e=>{if(e.target.closest('audio,video'))e.preventDefault()});
+</script>
     <!-- SCRIPT MULTILINGUA -->
     <script>
         const translations = {
             it: {
                 badge: '<span class="status-dot"></span> GIOCO IN FASE DI SVILUPPO',
-                tagline: '"La civiltà è crollata. La natura si è ripresa tutto. E le scimmie hanno scoperto il segreto della N\'duja."',
                 audio: "🎵 Colonna Sonora Ufficiale",
                 audio_credits: "Ispirato alle sonorità del musicista Silvio Tattoli, che ringraziamo per la gentile disponibilità.",
                 intro: "Benvenuti sul sito ufficiale di Calabria Simulator: l'unico gioco dove il progresso si respira nell'aria (e ha il sapore dell'eternità).<br><br>Dimenticate i soliti open-world patinati. Attualmente in pieno sviluppo, Calabria Simulator vi scaraventa nel cuore pulsante della Calabria, interamente riadattato in un folle e spietato stile scimmiesco.",
+                aboutTitle: "Chi siamo?",
+                aboutText: "Siamo un gruppo di ragazzi 100% calabresi, con la terza media e una fiducia in noi stessi che manco un premio Nobel dopo tre caffè. Il nostro quartier generale è un magazzino senza finestre: tetto in eternit, arredamento vintage e un ricambio d’aria affidato alla speranza. È così d’epoca che, appena qualcuno pronuncia “mesotelioma”, il tetto finge di non essere in casa. Noi comunque non lo tocchiamo: lui resta dov’è e noi sviluppiamo a debita distanza, con più prudenza che competenze.<br><br>La corrente? Diciamo che il Comune ci manda le bollette in forma di rebus. Da questo capolavoro di edilizia creativa stiamo sviluppando il progetto del secolo: <strong>Calabria Simulator</strong>. Budget: una banana e 37 centesimi trovati nel divano. Attrezzatura: un PC che parte solo dopo aver ricevuto parole di incoraggiamento. Competenze: terza media, dottorato immaginario in scimm tecnologia e tutorial guardati a velocità 2x. Ambizione: conquistare il mondo, o almeno aprire il menu senza dover chiedere scusa al computer. 🐒🛠️",
                 vtitle1: "🎬 Trailer di Presentazione",
                 vtitle2: "🎙️ Intervista",
                 sect1: "🐺 Le Creature dell'Altopiano",
@@ -565,10 +106,11 @@
             },
             cal: {
                 badge: '<span class="status-dot"></span> U JOCU U STANNUME FACENDU MO',
-                tagline: '"A civiltà carriu a \'mpernu. A natura si ripigghiau tuttu. E i scimmie ampararunu u sicretu da N\'duja."',
                 audio: "🎵 A Musichetta du Sito",
                 audio_credits: "U pezzu principale pigghia spunto d'i soni d'u musicista Silvio Tattoli, chi ringraziamu p'a gentilezza.",
                 intro: "Benvenuti supru u situ ufficiali di Calabria Simulator: l\'unicu jocu per canusci u veru prugressu (chi puzza de eternità).<br><br>Un faciti i fissa cu i soliti jochi patinati de fora. Chi u jannu stamu facendu, Calabria Simulator vi jatta dintra u core da Calabria, tutta sfasciata e arrizzata a stile de scimmia block.",
+                aboutTitle: "Cu simu?",
+                aboutText: "Simu nu gruppu de ragazzi 100% calabrisi, cu a terza media e na fiducia intra nuatri chi mancu u Padreternu doppu tri cafè. U quartier generali è nu magazzinu senza finestre: tettu de eternit, arredamentu vintage e aria fresca affidata a San Gennaro. È tantu anticu ca quannu senti nominari “mesotelioma”, u tettu fa finta de non essiri a casa. Nuatri non u tuccamu: iddu resta ddà e nuatri programmamu a distanza, cu cchiù prudenza ca competenze.<br><br>E a currenti? U Comuni ni manda i bollette a forma de quiz. Da stu capolavoru de edilizia creativa stamu sviluppandu u progettu du seculu: <strong>Calabria Simulator</strong>. Budget: na banana e 37 centesimi intra u divanu. Attrezzatura: nu PC chi parti sulu doppu ca u incoraggi. Competenze: terza media, dottoratu fintu in scimm tecnologia e tutorial a velocità 2x. Ambizione: conquistà u mundu, o almeno apriri u menu senza chiediri scusa allu computer. 🐒🛠️",
                 vtitle1: "🎬 Presentazione Video",
                 vtitle2: "🎙️ Intervista",
                 sect1: "🐺 I Bestie da Sila",
@@ -589,10 +131,11 @@
             },
             en: {
                 badge: '<span class="status-dot"></span> GAME IN DEVELOPMENT',
-                tagline: '"Civilization has fallen. Nature took everything back. And monkeys discovered the secret of N\'duja."',
                 audio: "🎵 Official Soundtrack",
                 audio_credits: "Inspired by the sounds of musician Silvio Tattoli, whom we thank for his kind availability.",
                 intro: "Welcome to the official Calabria Simulator website: the only game where progress is in the air (and tastes like eternity).<br><br>Forget the usual polished open-world games. Currently in active development, Calabria Simulator throws you into the wild heart of Calabria, completely reimagined in a crazy and ruthless ape style.",
+                aboutTitle: "Who are we?",
+                aboutText: "We're a 100% Calabrian crew with middle-school diplomas and the confidence of Nobel Prize winners after three espressos. Our headquarters is a windowless warehouse with an asbestos-cement roof: vintage architecture, zero ventilation, and an air-conditioning system powered entirely by optimism. It's so old that whenever someone says ‘mesothelioma’, the roof pretends nobody's home. We leave it untouched and do our coding from a very respectful distance — caution: 1, common sense: loading.<br><br>As for electricity, the town hall sends us bills in the form of riddles. From this masterpiece of questionable architecture, we're building the project of the century: <strong>Calabria Simulator</strong>. Budget: one banana and 37 cents found in the sofa. Equipment: a PC that only boots after a motivational speech. Skills: middle school, an imaginary PhD in ape technology, and tutorials watched at 2x speed. Ambition: take over the world, or at least open the menu without apologising to the computer. 🐒🛠️",
                 vtitle1: "🎬 Teaser Trailer",
                 vtitle2: "🎙️ Interview",
                 sect1: "🐺 Plateau Creatures",
@@ -613,35 +156,49 @@
             }
         };
 
-        function switchLanguage(lang) {
-            document.getElementById('dev-badge').innerHTML = translations[lang].badge;
-            document.getElementById('tagline').innerHTML = translations[lang].tagline;
-            document.getElementById('audio-title').innerHTML = translations[lang].audio;
-            document.getElementById('audio-credits').innerHTML = translations[lang].audio_credits;
-            document.getElementById('intro-text').innerHTML = translations[lang].intro;
-            document.getElementById('vtitle-1').innerHTML = translations[lang].vtitle1;
-            document.getElementById('vtitle-2').innerHTML = translations[lang].vtitle2;
-            document.getElementById('sect1-title').innerHTML = translations[lang].sect1;
-            document.getElementById('npc1-name').innerHTML = translations[lang].npc1_name;
-            document.getElementById('npc1-desc').innerHTML = translations[lang].npc1_desc;
-            document.getElementById('sect3-title').innerHTML = translations[lang].sect3;
-            document.getElementById('npc4-name').innerHTML = translations[lang].npc4_name;
-            document.getElementById('npc4-desc').innerHTML = translations[lang].npc4_desc;
-            document.getElementById('npc5-name').innerHTML = translations[lang].npc5_name;
-            document.getElementById('npc5-desc').innerHTML = translations[lang].npc5_desc;
-            document.getElementById('sect2-title').innerHTML = translations[lang].sect2;
-            document.getElementById('npc2-name').innerHTML = translations[lang].npc2_name;
-            document.getElementById('npc2-desc').innerHTML = translations[lang].npc2_desc;
-            document.getElementById('npc3-name').innerHTML = translations[lang].npc3_name;
-            document.getElementById('npc3-desc').innerHTML = translations[lang].npc3_desc;
-            document.getElementById('btn-insta').innerHTML = translations[lang].insta;
-            document.getElementById('footer-text').innerHTML = translations[lang].footer;
+        const extraTranslations = {
+          it: {navWorld:'Il mondo',navMedia:'Media',navCreatures:'Creature',navAbout:'Chi siamo',navCommunity:'Community',worldKicker:'Introduzione',introLabel:'Calabria Simulator<br>Panoramica del progetto',aboutKicker:'Dietro le scimmie',mediaKicker:'Audio e video',mediaTitle:'Anteprime',soundKicker:'Colonna sonora originale',soundTitle:'Il suono<br><span>del caos.</span>',creaturesKicker:'Personaggi',creaturesTitle:'Personaggi',type1:'CREATURA',type2:'🤖 Robot Guastati e Fannulloni',type4:'🍌 Scimmie Criminali',communityTitle:'La giungla<br>è appena iniziata.',footerTagline:'Progetto videoludico indipendente / Italia'},
+          cal: {navWorld:'U mundu',navMedia:'Media',navCreatures:'I personaggi',navAbout:'Cu simu',navCommunity:'Community',worldKicker:'Introduzioni',introLabel:'Calabria Simulator<br>U progettu',aboutKicker:'Arreri i scimmie',mediaKicker:'Audio e video',mediaTitle:'Anteprime',soundKicker:'A musica originale',soundTitle:'U sonu<br><span>du caos.</span>',creaturesKicker:'I personaggi',creaturesTitle:'I personaggi',type1:'BESTIA',type2:'🤖 Robot Guastati e Babbi',type4:'🍌 Scimmie Criminali',communityTitle:'A jungla<br>è appena cuminciata.',footerTagline:'Progettu indipendenti / Italia'},
+          en: {navWorld:'The World',navMedia:'Media',navCreatures:'Characters',navAbout:'About Us',navCommunity:'Community',worldKicker:'Introduction',introLabel:'Calabria Simulator<br>Project overview',aboutKicker:'Behind the monkeys',mediaKicker:'Audio & video',mediaTitle:'Previews',soundKicker:'Original soundtrack',soundTitle:'The sound<br><span>of chaos.</span>',creaturesKicker:'Characters',creaturesTitle:'Characters',type1:'CREATURE',type2:'🤖 Glitched & Useless Robots',type4:'🍌 Criminal Monkeys',communityTitle:'The jungle<br>has just begun.',footerTagline:'Independent game project / Italy'}
+        };
 
-            document.getElementById('btn-it').classList.remove('active');
-            document.getElementById('btn-cal').classList.remove('active');
-            document.getElementById('btn-en').classList.remove('active');
-            document.getElementById(`btn-${lang}`).classList.add('active');
+        function switchLanguage(lang) {
+            if (!translations[lang]) return;
+            const t = translations[lang];
+            const x = extraTranslations[lang];
+            const set = (id, value) => { const el=document.getElementById(id); if(el && value !== undefined) el.innerHTML=value; };
+            // Core content, character descriptions, media labels and footer.
+            set('dev-badge',t.badge); set('audio-title',t.audio); set('audio-credits',t.audio_credits);
+            set('intro-text',t.intro); set('about-title',t.aboutTitle); set('about-text',t.aboutText);
+            set('vtitle-1',t.vtitle1); set('vtitle-2',t.vtitle2); set('sect1-title',t.sect1);
+            set('npc1-name',t.npc1_name); set('npc1-desc',t.npc1_desc);
+            set('npc4-name',t.npc4_name); set('npc4-desc',t.npc4_desc);
+            set('npc5-name',t.npc5_name); set('npc5-desc',t.npc5_desc);
+            set('npc2-name',t.npc2_name); set('npc2-desc',t.npc2_desc);
+            set('npc3-name',t.npc3_name); set('npc3-desc',t.npc3_desc);
+            set('footer-text',t.footer); set('insta-label',t.insta);
+            // All remaining interface labels and headings.
+            for (const [id,key] of Object.entries({
+              'nav-world':'navWorld','nav-media':'navMedia','nav-creatures':'navCreatures','nav-about':'navAbout','nav-community':'navCommunity',
+              'world-kicker':'worldKicker','intro-label':'introLabel','about-kicker':'aboutKicker','media-kicker':'mediaKicker','media-title':'mediaTitle',
+              'sound-kicker':'soundKicker','sound-title':'soundTitle','creatures-kicker':'creaturesKicker','creatures-title':'creaturesTitle',
+              'type-1':'type1','community-title':'communityTitle','footer-tagline':'footerTagline'
+            })) set(id,x[key]);
+            document.querySelectorAll('.robot-item .character-type').forEach(el => { el.innerHTML = x.type2; });
+            document.querySelectorAll('.criminal-item .character-type').forEach(el => { el.innerHTML = x.type4; });
+            // Keep the Instagram icon intact; only the label is translated.
+            document.getElementById('btn-it').classList.toggle('active',lang==='it');
+            document.getElementById('btn-cal').classList.toggle('active',lang==='cal');
+            document.getElementById('btn-en').classList.toggle('active',lang==='en');
+            document.documentElement.lang = lang==='cal' ? 'it' : lang;
+            document.querySelectorAll('.dossier-item').forEach((el,i)=>{el.dataset.code=(lang==='en'?'FILE':'SCHEDA')+' / '+String(i+1).padStart(2,'0');});
+            try { localStorage.setItem('calabria-simulator-language',lang); } catch(e) {}
         }
+        document.addEventListener('DOMContentLoaded',()=>{
+          let saved='it'; try { saved=localStorage.getItem('calabria-simulator-language')||'it'; } catch(e) {}
+          switchLanguage(translations[saved]?saved:'it');
+        });
     </script>
+
 </body>
 </html>
