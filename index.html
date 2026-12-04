@@ -36,6 +36,67 @@
 .cta-band h2{ text-align:center}
 @media(max-width:800px){.about-card{grid-template-columns:1fr}.section-head{text-align:center}.section-note{text-align:center}}
 
+
+/* Responsive layout: desktop, tablet and phones */
+img, video, audio { max-width: 100%; }
+video { height: auto; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.lang-btn { min-width: 42px; min-height: 42px; display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 1050px) {
+  .shell { width: min(100% - 36px, 900px); }
+  .dossier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topnav { gap: 14px; }
+  .navlinks { gap: 18px; }
+}
+@media (max-width: 800px) {
+  body { background-attachment: scroll; }
+  .shell { width: calc(100% - 28px); }
+  .topnav {
+    height: auto; min-height: 0; padding: 14px 0;
+    display: flex; flex-direction: column; align-items: stretch; gap: 13px;
+  }
+  .topnav .nav-right {
+    order: 0; width: 100%; display: flex; justify-content: space-between;
+    align-items: center; gap: 10px;
+  }
+  .topnav .navlinks {
+    order: 1; display: flex; width: 100%; max-width: 100%;
+    overflow-x: auto; overflow-y: hidden; white-space: nowrap;
+    gap: 20px; padding: 5px 1px 9px; scrollbar-width: thin;
+    font-size: 10px; -webkit-overflow-scrolling: touch;
+  }
+  .navlinks a { flex: 0 0 auto; }
+  .status-pill { font-size: 8px; letter-spacing: .07em; }
+  .lang-switch { gap: 5px; flex: 0 0 auto; }
+  .lang-btn { min-width: 38px; min-height: 38px; padding: 5px; }
+  .lang-btn img { width: 28px; height: 19px; }
+  .section { padding: 64px 0; }
+  .section-head { display: block; }
+  .sound-row, .media-grid { grid-template-columns: 1fr; }
+  .sound-row { gap: 20px; padding: 22px; }
+  .video-card { min-width: 0; }
+  .video-frame { width: 100%; }
+  .about-card { grid-template-columns: 1fr; gap: 22px; padding: 24px 18px; }
+  .dossier-grid, .npc-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dossier-item { min-width: 0; min-height: 0; padding: 21px 16px; }
+  .cta-band { flex-direction: column; align-items: center; padding: 30px 20px; }
+  footer { flex-direction: column; text-align: center; }
+}
+@media (max-width: 520px) {
+  .shell { width: calc(100% - 22px); }
+  .status-pill { max-width: 65%; line-height: 1.35; }
+  .status-dot { flex: 0 0 7px; }
+  .lang-btn { min-width: 34px; min-height: 34px; }
+  .lang-btn img { width: 23px; height: 16px; }
+  .intro-logo { width: 100%; }
+  .intro-board { font-size: 16px; line-height: 1.65; }
+  .dossier-grid, .npc-board { grid-template-columns: 1fr; }
+  .section h2 { font-size: clamp(34px, 10vw, 48px); }
+  .cta-band h2 { font-size: clamp(30px, 9vw, 44px); }
+  .about-copy { font-size: 15px; }
+  .video-card { padding: 9px; }
+}
+
 </style>
 </head>
 <body>
@@ -105,29 +166,29 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('audio,video'))e
                 footer: "&copy; 2026 Calabria Simulator Dev Team. Stato del progetto: In Sviluppo."
             },
             cal: {
-                badge: '<span class="status-dot"></span> U JOCU U STANNUME FACENDU MO',
-                audio: "🎵 A Musichetta du Sito",
-                audio_credits: "U pezzu principale pigghia spunto d'i soni d'u musicista Silvio Tattoli, chi ringraziamu p'a gentilezza.",
-                intro: "Benvenuti supru u situ ufficiali di Calabria Simulator: l\'unicu jocu per canusci u veru prugressu (chi puzza de eternità).<br><br>Un faciti i fissa cu i soliti jochi patinati de fora. Chi u jannu stamu facendu, Calabria Simulator vi jatta dintra u core da Calabria, tutta sfasciata e arrizzata a stile de scimmia block.",
+                badge: '<span class="status-dot"></span> U JOCU È ANCORA IN SVILUPPU',
+                audio: "🎵 A Colonna Sonora Ufficiali",
+                audio_credits: "A musica pigghia spuntu dî sonorità dû musicista Silvio Tattoli, ca ringraziamu pe' a gentile disponibilità.",
+                intro: "Benvenuti ntô situ ufficiali di Calabria Simulator: u jocu unni u progressu si senti dintra l'aria… e sapi puru nu pocu d'eternit!<br><br>Scordativi i soliti open world tutti belli e lucidati. Calabria Simulator, ca è ancora 'n fase di sviluppu, vi jetta dritti dintra u cori dâ Calabria, ma rivisitata tutta a modu nostru: scimmie, banane, peperoncini e nu pocu di sana pazzia.",
                 aboutTitle: "Cu simu?",
-                aboutText: "Simu nu gruppu de ragazzi 100% calabrisi, cu a terza media e na fiducia intra nuatri chi mancu u Padreternu doppu tri cafè. U quartier generali è nu magazzinu senza finestre: tettu de eternit, arredamentu vintage e aria fresca affidata a San Gennaro. È tantu anticu ca quannu senti nominari “mesotelioma”, u tettu fa finta de non essiri a casa. Nuatri non u tuccamu: iddu resta ddà e nuatri programmamu a distanza, cu cchiù prudenza ca competenze.<br><br>E a currenti? U Comuni ni manda i bollette a forma de quiz. Da stu capolavoru de edilizia creativa stamu sviluppandu u progettu du seculu: <strong>Calabria Simulator</strong>. Budget: na banana e 37 centesimi intra u divanu. Attrezzatura: nu PC chi parti sulu doppu ca u incoraggi. Competenze: terza media, dottoratu fintu in scimm tecnologia e tutorial a velocità 2x. Ambizione: conquistà u mundu, o almeno apriri u menu senza chiediri scusa allu computer. 🐒🛠️",
-                vtitle1: "🎬 Presentazione Video",
+                aboutText: "Simu nu gruppu di ragazzi 100% calabrisi, cu a terza media e na fiducia 'nta nuatri ca mancu nu premiu Nobel doppu tri cafè. U nostru quartier generali è nu magazzinu senza finestre: tettu d'eternit, arredamentu d'epoca e ricìmbiu d'aria affidatu â Divina Pruvvidenza. Quannu u ventu soffia, u tettu sona comu na banda; quannu qualchedunu dici “mesotelioma”, tutti guardamu 'n'autra parti e facimu finta ca avimu sintutu “merendina”. San Francescu di Paola, pensa tu! Nuatri u tettu u lassamu 'nduvi è: u sviluppu si fa a distanza di sicurezza, ca i bug bastanu già chiddi dû codice.<br><br>E a currenti? Diciamu ca u Comuni ni manda i bollette scritti 'n codice segretu. Ma da stu capulavoru d'edilizia creativa sta nasciennu u progettu dû seculu: <strong>Calabria Simulator</strong>. Budget: na banana e 37 centesimi truvati 'nta u divanu. Attrezzatura: nu PC ca parti sulu si prima ci fai nu discorsu motivazionali. Competenzi: terza media, dutturatu inventatu 'nta scimm tecnologia e tutorial visti a velocità 2x. Ambizioni: cunquistari u mundu, o quantu menu apriri u menu senza ca u computer si senti offisu. 🐒🛠️",
+                vtitle1: "🎬 Trailer di Presentazioni",
                 vtitle2: "🎙️ Intervista",
-                sect1: "🐺 I Bestie da Sila",
+                sect1: "🐺 I Creature dâ Sila",
                 npc1_name: "U Silanum",
-                npc1_desc: "Chista bestia pilosa chi veni d'a Sila ti pigghia a mazzate si t'avvicini! Si provi a spararli si trasforma intra na 'nduja, ma mentre fa a metamorfosi ti jetta na iettatoria ritta dintra l'occhi!",
+                npc1_desc: "Sta criatura pilusa ca veni dâ Sila, si ti vidi vicinu, ti sona comu nu tamburu! Si provi a spararici, si trasforma 'nta na 'nduja; ma propriu mentri cancia forma, ti lancia na iettatura ca mancu nu cornu russu ti po' sarvari!",
                 sect3: "🍌 Scimmie Criminali",
                 npc4_name: "U Calabriat",
-                npc4_desc: "Nu gorilla maranza malanova cu a voce de zingaru! Comu ti vidi ti pigghia subito a mazzate senza pietà. Si provi a spararli, mentri fa a metamorfosi ti jetta na iettatoria potentissima!",
-                npc5_name: "U Piccàttivo",
-                npc5_desc: "Nu pipazzu vivu chi vola e fluttua intra u vuotu! Comu ti vidi ti vampat'a fuoco subitu ca so calura infernali! Ma si si prestu e li spari 'mpernu, si trasforma 'istante intra na bella 'nduja!",
-                sect2: "🤖 Robot Guastati e Babbi",
+                npc4_desc: "Nu gorilla maranza, cu nu caratteri ca mancu u cafè senza zuccaru. Appena ti nota, veni drittu drittu a dassiti na lezione a suon di mazzati! Si provi a spararici, mentri si trasforma ti tira na iettatura di quelle ca ti fanno passari a voglia di fari u spacchusu!",
+                npc5_name: "U Piccàttivu",
+                npc5_desc: "Nu peperoncinu vivu ca vola suspisu 'nta l'aria. Appena ti nota, ti fa sentiri tuttu u focu dâ Calabria! Ma si sì lestu e riesci a colpirlu, si trasforma subitu 'nta na 'nduja fina fina. Piccante, ma cu stile!",
+                sect2: "🤖 Robot Scassati e Sfaticati",
                 npc2_name: "U Robot Tarantulò",
-                npc2_desc: "N\'intelligenza artificiali chi sta sempri fissa. U trovi intra tutti i bar da Calabria. Un fa nenti, mancu u cafè ti fa, ma ti fissa e ti judica sempri c\'un cannelu de mmerda ppe ogni fissa de scelta chi fai intra u jocu.",
+                npc2_desc: "Na intelligenza artificiali ca sta sempri ferma e a guarda tutti. A trovi installata 'nta qualunqui bar dâ Calabria. Nun fa nenti, mancu nu cafè ti prepara, però ti talìa e ti giudica ogni vota ca fai na scelta 'nta u jocu. Praticamenti, u solitu ziu ô bar, ma cu cchiù fili.",
                 npc3_name: "U Robot Praticantulò",
-                npc3_desc: "Nu robot volanti chi vola e rompe i cugghiuni. Ti veni appressu pi tutta a mappa gridandu sempri u stissu computer guastatu: <em>\"Quelle scimmie che mi piacciono a me, mi piacciono bionde, capelli magri sex bellissime\"</em>. Scappa!",
-                insta: "VACI SUBITU SUPRA INSTAGRAM",
-                footer: "&copy; 2026 Calabria Simulator Dev Team. Chi jòcu stamu facendu mo."
+                npc3_desc: "Na anomalia ca vola e ti veni appressu pi tutta a mappa, senza mancu timbrare u cartellinu. Ripeti sempri u stissu glitch vocale: <em>&quot;Quelle scimmie che mi piacciono a me, mi piacciono bionde, capelli magri sex bellissime&quot;</em>. Si u senti arrivari, megghiu ca ti ndi scappi: chistu u tirocinio u pigghia troppu seriamenti!",
+                insta: "SEGUI U SVILUPPU NTA INSTAGRAM",
+                footer: "&copy; 2026 Calabria Simulator Dev Team. U progettu è ancora 'n sviluppu."
             },
             en: {
                 badge: '<span class="status-dot"></span> GAME IN DEVELOPMENT',
@@ -158,11 +219,11 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('audio,video'))e
 
         const extraTranslations = {
           it: {navWorld:'Il mondo',navMedia:'Media',navCreatures:'Creature',navAbout:'Chi siamo',navCommunity:'Community',worldKicker:'Introduzione',introLabel:'Calabria Simulator<br>Panoramica del progetto',aboutKicker:'Dietro le scimmie',mediaKicker:'Audio e video',mediaTitle:'Anteprime',soundKicker:'Colonna sonora originale',soundTitle:'Il suono<br><span>del caos.</span>',creaturesKicker:'Personaggi',creaturesTitle:'Personaggi',type1:'CREATURA',type2:'🤖 Robot Guastati e Fannulloni',type4:'🍌 Scimmie Criminali',communityTitle:'La giungla<br>è appena iniziata.',footerTagline:'Progetto videoludico indipendente / Italia'},
-          cal: {navWorld:'U mundu',navMedia:'Media',navCreatures:'I personaggi',navAbout:'Cu simu',navCommunity:'Community',worldKicker:'Introduzioni',introLabel:'Calabria Simulator<br>U progettu',aboutKicker:'Arreri i scimmie',mediaKicker:'Audio e video',mediaTitle:'Anteprime',soundKicker:'A musica originale',soundTitle:'U sonu<br><span>du caos.</span>',creaturesKicker:'I personaggi',creaturesTitle:'I personaggi',type1:'BESTIA',type2:'🤖 Robot Guastati e Babbi',type4:'🍌 Scimmie Criminali',communityTitle:'A jungla<br>è appena cuminciata.',footerTagline:'Progettu indipendenti / Italia'},
+          cal: {navWorld:'U Munnu',navMedia:'Audio e video',navCreatures:'I Creature',navAbout:'Cu simu?',navCommunity:'Community',worldKicker:'Introduzioni',introLabel:'Calabria Simulator<br>U progettu',aboutKicker:'Arreri i scimmie',mediaKicker:'Audio e video',mediaTitle:'Anteprime',soundKicker:'A colonna sonora',soundTitle:'U sonu<br><span>dû caos.</span>',creaturesKicker:'I Creature',creaturesTitle:'I Creature',type1:'CRIATURA',type2:'🤖 Robot Scassati e Sfaticati',type4:'🍌 Scimmie Criminali',communityTitle:'A jungla<br>è appena cuminciata.',footerTagline:'Progettu videoludicu indipendenti / Italia'},
           en: {navWorld:'The World',navMedia:'Media',navCreatures:'Characters',navAbout:'About Us',navCommunity:'Community',worldKicker:'Introduction',introLabel:'Calabria Simulator<br>Project overview',aboutKicker:'Behind the monkeys',mediaKicker:'Audio & video',mediaTitle:'Previews',soundKicker:'Original soundtrack',soundTitle:'The sound<br><span>of chaos.</span>',creaturesKicker:'Characters',creaturesTitle:'Characters',type1:'CREATURE',type2:'🤖 Glitched & Useless Robots',type4:'🍌 Criminal Monkeys',communityTitle:'The jungle<br>has just begun.',footerTagline:'Independent game project / Italy'}
         };
 
-        function switchLanguage(lang) {
+        window.switchLanguage = function switchLanguage(lang) {
             if (!translations[lang]) return;
             const t = translations[lang];
             const x = extraTranslations[lang];
@@ -193,7 +254,7 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('audio,video'))e
             document.documentElement.lang = lang==='cal' ? 'it' : lang;
             document.querySelectorAll('.dossier-item').forEach((el,i)=>{el.dataset.code=(lang==='en'?'FILE':'SCHEDA')+' / '+String(i+1).padStart(2,'0');});
             try { localStorage.setItem('calabria-simulator-language',lang); } catch(e) {}
-        }
+        };
         document.addEventListener('DOMContentLoaded',()=>{
           let saved='it'; try { saved=localStorage.getItem('calabria-simulator-language')||'it'; } catch(e) {}
           switchLanguage(translations[saved]?saved:'it');
